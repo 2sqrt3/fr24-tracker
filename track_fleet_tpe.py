@@ -18,6 +18,9 @@ TARGET_REGISTRATIONS = [
     "N527DN",
     "N522DZ",
     "N521DN",
+    "LX-VCF",
+    "LX-NCL",
+    "LX-VCC"
 ]
 # 2. 設定要追蹤的目標航空公司 3 碼 ICAO 代碼（可逗號擴充多間）
 TARGET_AIRLINES_ICAO = [

@@ -3,10 +3,6 @@ name: Track Watchlist (24h Lookback)
 on:
   workflow_dispatch:
 
-  schedule:
-    # 每天台灣時間 05:00 (UTC 21:00) 執行一次(測試：每小時1次)
-    - cron: '0 */1 * * *'
-
 jobs:
   check-watchlist-24h:
     runs-on: ubuntu-latest

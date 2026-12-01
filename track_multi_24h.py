@@ -100,7 +100,7 @@ def main() -> None:
         return
 
     all_flights = res.get("data", [])
-    report_lines = ["📡 **指定機隊過去 24 小時最後訊號日報**"]
+    report_lines = [""]
 
     for reg in regs[:15]:
         reg_flights = [f for f in all_flights if (f.get("reg") or "").upper() == reg]

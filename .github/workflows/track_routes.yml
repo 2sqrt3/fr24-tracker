@@ -2,15 +2,7 @@ name: Track Multi-Routes to TPE
 
 on:
   workflow_dispatch:
-
-  schedule:
-    # 每天台灣時間 05:13 (UTC 21:13) 執行一次
-    - cron: '13 21 * * *'
-    # 每天台灣時間 12:13 (UTC 04:13) 執行一次
-    - cron: '13 4 * * *'
-    # 每天台灣時間 16:13 (UTC 08:13) 執行一次
-    - cron: '13 8 * * *'
-
+  
 jobs:
   check-routes:
     runs-on: ubuntu-latest

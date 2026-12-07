@@ -2,7 +2,8 @@ name: Track 10-Aircraft Fleet Inbound TPE
 
 on:
   workflow_dispatch:
-
+  repository_dispatch:
+    types: [discord_command]
 jobs:
   track-fleet:
     runs-on: ubuntu-latest

@@ -19,8 +19,9 @@ Name：`NOTIFY_WEBHOOK_URL` ／ Secret：貼上 Discord Webhook 網址：結果�
 **設定位置**：Settings>Security and quality>Secrets and quality>Actions>Repository secrets>New repository secrets\
 建立 Fine-grained Personal Access Token：使排程器可以觸發程式。\
 **設定位置**：GitHub Settings → Developer settings → Personal access tokens → Fine-grained tokens。\
-*應於Permissions開啟Actions與Contents之`Access:Read and Write`功能*\
-### Github環境設定
+*應於Permissions開啟Actions與Contents之`Access:Read and Write`功能*
+### **discord**命令設定
+
 ## 追蹤特定飛機/航司
 ### 模組名稱
 `track_fleet_tpe.py` 與`track_fleet_tpe.yml`

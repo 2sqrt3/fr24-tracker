@@ -20,7 +20,24 @@ TARGET_REGISTRATIONS = [
     "N521DN",
     "LX-VCF",
     "LX-NCL",
-    "LX-VCC"
+    "LX-VCC",
+    "A6-EVG",
+    "A6-EUE",
+    "A6-EUH",
+    "A6-EOT",
+    "A6-EEW",
+    "A6-EES",
+    "A6-EET",
+    "A6-EEU",
+    "A6-EOD",
+    "A6-EOE",
+    "A6-BMI",
+    "A6-BLV",
+    "A6-BND",
+    "PH-BVA",
+    "PH-BKA",
+    "N884FD",
+    
 ]
 # 2. 設定要追蹤的目標航空公司 3 碼 ICAO 代碼（可逗號擴充多間）
 TARGET_AIRLINES_ICAO = [

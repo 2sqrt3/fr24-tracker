@@ -4,7 +4,7 @@ name: Track Irregular Flights (Summary)
 on:
   workflow_dispatch:
   repository_dispatch:
-    types: [discord_command]
+    types: [track_summary]
 
 jobs:
   check-summary:

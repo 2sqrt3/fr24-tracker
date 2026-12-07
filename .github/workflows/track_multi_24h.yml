@@ -2,6 +2,8 @@ name: Track Watchlist (24h Lookback)
 
 on:
   workflow_dispatch:
+  repository_dispatch:
+    types: [discord_command]
 
 jobs:
   check-watchlist-24h:

@@ -3,7 +3,7 @@ name: Track Watchlist (24h Lookback)
 on:
   workflow_dispatch:
   repository_dispatch:
-    types: [discord_command]
+    types: [track_multi_24h]  # 對應 value: run_job_2
 
 jobs:
   check-watchlist-24h:

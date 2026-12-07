@@ -1,9 +1,11 @@
 # fr24-tracker
 ## 基本功能
-程式利用呼叫**flightradar24 api** 擷取特定航班資料，並以**discord**通知使用者\
-程式調閱api資料庫時間如下：\
-1.使用者以**discord**命令\
-2.定期定時調閱\
+程式利用呼叫**flightradar24 api** 擷取特定航班資料，並以**discord**通知使用者。\
+\
+程式調閱api資料庫方式如下：\
+1.使用者隨時以**discord**命令。\
+2.定期定時調閱。\
+\
 程式提供四大功能資料：\
 \
 **追蹤特定飛機/航司不特定飛機是否前往TPE**：`track_fleet_tpe`，ACTIONS`Track 10-Aircraft Fleet Inbound TPE`，例如*JA787A*或*ANA*\

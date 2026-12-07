@@ -3,7 +3,7 @@ name: Track Multi-Routes to TPE
 on:
   workflow_dispatch:
   repository_dispatch:
-    types: [discord_command]
+    types: [track_routes]  
   
 jobs:
   check-routes:

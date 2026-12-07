@@ -14,9 +14,12 @@
 **追蹤特定航班號有無飛機飛行**：`track_summary`，ACTIONS`Track Irregular Flights (Summary) `，例如*ANA9415*號航班
 ## 環境設定
 ### Github環境設定
-Name：`FR24_API_TOKEN` ／ Secret：貼上 Flightradar24 API Token（測試階段可先放免費的 Sandbox Token）。\
-Name：`NOTIFY_WEBHOOK_URL` ／ Secret：貼上 Discord Webhook 網址（若暫時不設定，程式只會在執行紀錄中印出文字，不會報錯）。\
+Name：`FR24_API_TOKEN` ／ Secret：貼上 Flightradar24 API Token：叫取flightrada24資訊。\
+Name：`NOTIFY_WEBHOOK_URL` ／ Secret：貼上 Discord Webhook 網址：結果傳送至您的伺服器內。\
 **設定位置**：Settings>Security and quality>Secrets and quality>Actions>Repository secrets>New repository secrets\
+建立 Fine-grained Personal Access Token：使排程器可以觸發程式。\
+**設定位置**：GitHub Settings → Developer settings → Personal access tokens → Fine-grained tokens。\
+*應於Permissions開啟Actions與Contents之`Access:Read and Write`功能*\
 ### Github環境設定
 ## 追蹤特定飛機/航司
 ### 模組名稱

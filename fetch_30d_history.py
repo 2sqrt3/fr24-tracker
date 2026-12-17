@@ -143,4 +143,63 @@ def write_github_summary(markdown_text: str) -> None:
     """將完整 30 天報表寫入 GitHub Actions 執行頁面的 Summary 區塊"""
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary_path:
-        with open
+        with open(summary_path, "a", encoding="utf-8") as f:
+            f.write(markdown_text + "\n")
+
+def main() -> None:
+    if not FR24_TOKEN:
+        raise ValueError("缺少 FR24_API_TOKEN 環境變數")
+
+    regs, days = load_config()
+    if not regs:
+        print(f"{TARGETS_FILE} 清單為空且未手動輸入註冊號，結束執行。")
+        return
+
+    print(f"開始查詢 {', '.join(regs)} 過去 {days} 天歷史行程...")
+    all_flights = fetch_history_chunked(regs, days)
+
+    webhook_lines = [f"**FR24 過去 {days} 天航機行程報告**"]
+    summary_md = [f"# FR24 過去 {days} 天航機行程報告\n"]
+
+    for reg in regs:
+        reg_flights = [f for f in all_flights if (f.get("reg") or "").upper() == reg]
+        if not reg_flights:
+            webhook_lines.append(f"\n• **`{reg}`**：過去 {days} 天無飛行紀錄")
+            summary_md.append(f"## `{reg}`\n過去 {days} 天無飛行紀錄。\n")
+            continue
+
+        reg_flights.sort(
+            key=lambda x: x.get("datetime_takeoff") or x.get("first_seen") or "",
+            reverse=True,
+        )
+
+        ac_type = reg_flights[0].get("type") or "未知機型"
+
+        webhook_lines.append(
+            f"\n• **`{reg}`**（`{ac_type}`｜共 `{len(reg_flights)}` 趟）"
+        )
+        summary_md.append(
+            f"## `{reg}`（{ac_type}｜共 {len(reg_flights)} 趟）\n"
+            "| 航班號 | 航線 | 起飛時間 (TST) | 降落/最後訊號 (TST) | 狀態 |\n"
+            "| :--- | :--- | :--- | :--- | :--- |"
+        )
+
+        for f in reg_flights:
+            flight_no = f.get("flight") or f.get("callsign") or "無航班號"
+            orig = f.get("orig_iata") or "未知"
+            dest = f.get("dest_iata") or "未知"
+            takeoff = to_taipei_str(f.get("datetime_takeoff") or f.get("first_seen"))
+            landed = to_taipei_str(f.get("datetime_landed") or f.get("last_seen"))
+            status = "已降落" if f.get("flight_ended") else "飛行中"
+
+            webhook_lines.append(f"  └ `{takeoff[:16]}`｜`{flight_no}`（`{orig} → {dest}`）")
+            summary_md.append(f"| `{flight_no}` | `{orig} → {dest}` | {takeoff} | {landed} | {status} |")
+
+        summary_md.append("")
+
+    write_github_summary("\n".join(summary_md))
+    send_notification("\n".join(webhook_lines))
+
+
+if __name__ == "__main__":
+    main()

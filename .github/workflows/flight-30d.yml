@@ -1,0 +1,45 @@
+name: Query FR24 30-Day Flight Number History
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_flight:
+        description: '臨時查詢航班號或呼號（如 ANA9415 或 CI100，多筆逗號分隔；留空則讀取 flight_targets.json）'
+        required: false
+        type: string
+        default: ''
+      query_type:
+        description: '查詢類型（預設 auto：3碼開頭自動查 callsigns，2碼開頭查 flights）'
+        required: false
+        type: choice
+        options:
+          - auto
+          - callsigns
+          - flights
+        default: 'auto'
+      days:
+        description: '查詢天數（預設 30 天）'
+        required: false
+        type: string
+        default: '30'
+
+jobs:
+  fetch-30d-flight:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run 30-day flight history tracker
+        env:
+          FR24_API_TOKEN: ${{ secrets.FR24_API_TOKEN }}
+          NOTIFY_WEBHOOK_URL: ${{ secrets.NOTIFY_WEBHOOK_URL }}
+          INPUT_QUERY: ${{ github.event.inputs.target_flight }}
+          INPUT_TYPE: ${{ github.event.inputs.query_type }}
+          INPUT_DAYS: ${{ github.event.inputs.days }}
+        run: python fetch_30d_flight.py

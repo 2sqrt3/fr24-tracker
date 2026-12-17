@@ -37,6 +37,7 @@ TARGET_REGISTRATIONS = [
     "PH-BVA",
     "PH-BKA",
     "N884FD",
+    "HL8041",
     
 ]
 # 2. 設定要追蹤的目標航空公司 3 碼 ICAO 代碼（可逗號擴充多間）

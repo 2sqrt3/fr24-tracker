@@ -13,7 +13,6 @@ INPUT_DAYS = os.environ.get("INPUT_DAYS", "").strip()
 
 BASE_URL = "https://fr24api.flightradar24.com/api"
 TARGETS_FILE = "history_targets.json"
-TARGET_AIRPORT = "TPE"
 MAX_CHUNK_DAYS = 10  # FR24 API 單次查詢上限為 14 天，安全切分為每段 10 天
 
 
@@ -102,7 +101,7 @@ def fetch_history_chunked(regs: list, total_days: int) -> list:
 
         cursor_end = cursor_start
         if cursor_end > target_start:
-            time.sleep(1)  # 避免短時間連續請求觸發速率限制
+            time.sleep(1)
 
     return all_flights
 
@@ -112,7 +111,6 @@ def send_notification(message: str) -> None:
         print(f"[模擬通知]\n{message}")
         return
 
-    # 依行切分，避免超過 Discord Webhook 2000 字元限制
     chunks = []
     current = ""
     for line in message.splitlines(keepends=True):
@@ -145,72 +143,4 @@ def write_github_summary(markdown_text: str) -> None:
     """將完整 30 天報表寫入 GitHub Actions 執行頁面的 Summary 區塊"""
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary_path:
-        with open(summary_path, "a", encoding="utf-8") as f:
-            f.write(markdown_text + "\n")
-
-
-def main() -> None:
-    if not FR24_TOKEN:
-        raise ValueError("缺少 FR24_API_TOKEN 環境變數")
-
-    regs, days = load_config()
-    if not regs:
-        print(f"{TARGETS_FILE} 清單為空且未手動輸入註冊號，結束執行。")
-        return
-
-    print(f"開始查詢 {', '.join(regs)} 過去 {days} 天歷史紀錄...")
-    all_flights = fetch_history_chunked(regs, days)
-
-    webhook_lines = [f"**FR24 過去 {days} 天歷史紀錄報告**"]
-    summary_md = [f"# FR24 過去 {days} 天歷史紀錄報告\n"]
-
-    for reg in regs:
-        reg_flights = [f for f in all_flights if (f.get("reg") or "").upper() == reg]
-        if not reg_flights:
-            webhook_lines.append(f"\n• **`{reg}`**：過去 {days} 天無飛行紀錄")
-            summary_md.append(f"## `{reg}`\n過去 {days} 天無飛行紀錄。\n")
-            continue
-
-        reg_flights.sort(
-            key=lambda x: x.get("datetime_takeoff") or x.get("first_seen") or "",
-            reverse=True,
-        )
-
-        ac_type = reg_flights[0].get("type") or "未知機型"
-        tpe_count = sum(
-            1
-            for f in reg_flights
-            if f.get("orig_iata") == TARGET_AIRPORT or f.get("dest_iata") == TARGET_AIRPORT
-        )
-        tpe_badge = f"｜進出 {TARGET_AIRPORT} `{tpe_count}` 次" if tpe_count > 0 else ""
-
-        webhook_lines.append(
-            f"\n• **`{reg}`**（`{ac_type}`｜共 `{len(reg_flights)}` 趟{tpe_badge}）"
-        )
-        summary_md.append(
-            f"## `{reg}`（{ac_type}｜共 {len(reg_flights)} 趟{tpe_badge}）\n"
-            "| 航班號 | 航線 | 起飛時間 (TST) | 降落/最後訊號 (TST) | 狀態 |\n"
-            "| :--- | :--- | :--- | :--- | :--- |"
-        )
-
-        for f in reg_flights:
-            flight_no = f.get("flight") or f.get("callsign") or "無航班號"
-            orig = f.get("orig_iata") or "未知"
-            dest = f.get("dest_iata") or "未知"
-            takeoff = to_taipei_str(f.get("datetime_takeoff") or f.get("first_seen"))
-            landed = to_taipei_str(f.get("datetime_landed") or f.get("last_seen"))
-            status = "已降落" if f.get("flight_ended") else "飛行中"
-
-            # Webhook 列出每筆精簡紀錄
-            webhook_lines.append(f"  └ `{takeoff[:16]}`｜`{flight_no}`（`{orig} → {dest}`）")
-            # GitHub Summary 輸出完整表格
-            summary_md.append(f"| `{flight_no}` | `{orig} → {dest}` | {takeoff} | {landed} | {status} |")
-
-        summary_md.append("")
-
-    write_github_summary("\n".join(summary_md))
-    send_notification("\n".join(webhook_lines))
-
-
-if __name__ == "__main__":
-    main()
+        with open

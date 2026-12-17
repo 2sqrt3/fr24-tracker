@@ -1,0 +1,35 @@
+name: Query FR24 30-Day History
+
+on:
+  workflow_dispatch:
+    inputs:
+      registration:
+        description: '臨時查詢註冊號（留空則讀取 history_targets.json；多筆可用逗號分隔）'
+        required: false
+        type: string
+        default: ''
+      days:
+        description: '查詢天數（預設 30 天）'
+        required: false
+        type: string
+        default: '30'
+
+jobs:
+  fetch-30d-history:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run 30-day history tracker
+        env:
+          FR24_API_TOKEN: ${{ secrets.FR24_API_TOKEN }}
+          NOTIFY_WEBHOOK_URL: ${{ secrets.NOTIFY_WEBHOOK_URL }}
+          INPUT_REG: ${{ github.event.inputs.registration }}
+          INPUT_DAYS: ${{ github.event.inputs.days }}
+        run: python fetch_30d_history.py

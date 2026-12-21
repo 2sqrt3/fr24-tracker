@@ -12,15 +12,9 @@ STATE_FILE = "fleet_cooldown.json"
 
 # 1. 設定要追蹤的目標飛機註冊編號
 TARGET_REGISTRATIONS = [
-    "B-LRJ",
-    "B-LJE",
-    "B-KQU",
-    "N527DN",
-    "N522DZ",
-    "N521DN",
-    "LX-VCF",
-    "LX-NCL",
-    "LX-VCC",
+    "B-LRJ", "B-LJE", "B-KQU",#國泰復古
+    "N527DN", "N522DZ", "N521DN",#達美
+    "LX-VCF", "LX-NCL", "LX-VCC",#盧森堡
     "A6-EVG",
     "A6-EUE",
     "A6-EUH",
@@ -38,6 +32,8 @@ TARGET_REGISTRATIONS = [
     "PH-BKA",
     "N884FD",
     "HL8041",
+    "HL7638",
+    "
     
 ]
 # 2. 設定要追蹤的目標航空公司 3 碼 ICAO 代碼（可逗號擴充多間）

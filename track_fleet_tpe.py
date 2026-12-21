@@ -15,25 +15,15 @@ TARGET_REGISTRATIONS = [
     "B-LRJ", "B-LJE", "B-KQU",#國泰復古
     "N527DN", "N522DZ", "N521DN",#達美
     "LX-VCF", "LX-NCL", "LX-VCC",#盧森堡
-    "A6-EVG",
-    "A6-EUE",
-    "A6-EUH",
-    "A6-EOT",
-    "A6-EEW",
-    "A6-EES",
-    "A6-EET",
-    "A6-EEU",
-    "A6-EOD",
-    "A6-EOE",
-    "A6-BMI",
-    "A6-BLV",
-    "A6-BND",
-    "PH-BVA",
-    "PH-BKA",
-    "N884FD",
-    "HL8041",
-    "HL7638",
-    "
+    "A6-EVG", "A6-EUE", "A6-EUH", "A6-EOT", "A6-EEW",
+    "A6-EES", "A6-EET", "A6-EEU", "A6-EOD", "A6-EOE",#阿聯酋
+    "A6-BMI", "A6-BLV", "A6-BND",#阿提哈德
+    "PH-BVA", "PH-BKA",#KLM
+    "N884FD",#聯邦復古
+    "HL8041",#大韓彩繪
+    "HL7638","HL7642","HL7644","HL7637",#大韓747
+    "HL7628","HL7627","HL7622","HL7621","HL7619","HL7641","HL7640","HL7635","HL7634","HL7626","HL7625",#大韓388
+    
     
 ]
 # 2. 設定要追蹤的目標航空公司 3 碼 ICAO 代碼（可逗號擴充多間）

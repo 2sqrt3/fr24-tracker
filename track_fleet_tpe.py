@@ -26,6 +26,8 @@ TARGET_REGISTRATIONS = [
     "9V-SCB",#新航星盟
     "N936CA",#國家30周年
     "N249BA","N718BA","N747BC","N780BA",#BLCF
+    "JA18JJ",#捷星過渡
+    "N453PA",#ALTAS鬍子
     
     
 ]

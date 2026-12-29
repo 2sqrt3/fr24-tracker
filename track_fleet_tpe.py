@@ -28,6 +28,7 @@ TARGET_REGISTRATIONS = [
     "N249BA","N718BA","N747BC","N780BA",#BLCF
     "JA18JJ",#捷星過渡
     "N453PA",#ALTAS鬍子
+    "JA752A","JA755A",#ANA777-300
     
     
 ]
